@@ -1,0 +1,49 @@
+services:
+  manager:
+    image: docker:29-dind
+    container_name: manager
+    hostname: manager
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    command:
+      - --host=unix:///var/run/docker.sock
+      - --storage-driver=overlay2
+    networks:
+      swarm-lab:
+        ipv4_address: 172.30.0.10
+
+  worker-1:
+    image: docker:29-dind
+    container_name: worker-1
+    hostname: worker-1
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    command:
+      - --host=unix:///var/run/docker.sock
+      - --storage-driver=overlay2
+    networks:
+      swarm-lab:
+        ipv4_address: 172.30.0.11
+
+  worker-2:
+    image: docker:29-dind
+    container_name: worker-2
+    hostname: worker-2
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: ""
+    command:
+      - --host=unix:///var/run/docker.sock
+      - --storage-driver=overlay2
+    networks:
+      swarm-lab:
+        ipv4_address: 172.30.0.12
+
+networks:
+  swarm-lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
